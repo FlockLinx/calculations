@@ -7,27 +7,28 @@ defmodule Calculations.Leetcode.Arrays.LongestCommonPrefix do
 
   # ["flower", "flight", "flow"]
   # take h and 'save' the first letter and then compare with new h first letter
-  def fd_prefix(list) do
-    for n <- list do
-      pref_list = find_prefix(list, [])
-      [h | t] = pref_list
-      compare_pref(pref_list, h)
+  def solution(list) do
+    [root | t] = list
+    first = String.graphemes(root)
+
+    pre(t, first)
+  end
+  require IEx
+  
+  def pre(t, first) do
+    Enum.reduce(t, first, fn word, acc ->
+      word_l = String.graphemes(word)
+      acc = prex(acc, word_l, [])
+    end)
+  end
+
+  def prex([], list, acc), do: acc
+  def prex(list, [], acc), do: acc
+  def prex([hw | tw], [hf| tf], acc) do
+    if hw == hf do
+      prex(tw, tf, [hw|acc])
+    else
+      acc
     end
-  end
-
-  def find_prefix([], acc), do: acc
-
-  def find_prefix([h | t], acc) do
-    fst = String.first(h)
-    acc = [fst | acc]
-
-    find_prefix(t, acc)
-  end
-
-  def compare_pref([], acc), do: acc
-  def compare_pref([h | t], acc) when h == acc, do: compare_pref(t, acc)
-
-  def compare_pref([h | t], acc) when h != acc do
-    {acc, false}
   end
 end
